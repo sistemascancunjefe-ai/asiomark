@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" class="scroll-smooth bg-[#02040a]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#02040a" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <title>Asio OS | Intelligent Marketing, Exponential Growth</title>
+  <meta name="description" content="Asio OS: Infraestructura de marketing impulsada por IA. Calificación de leads, CRM, Meta Ads y automatización." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#05050a', 
+            surface: '#111120',    
+            card: 'rgba(17, 17, 32, 0.7)',
+            border: 'rgba(255, 255, 255, 0.08)',
+            primary: '#ea580c',    
+            accent: '#6d63ff',
+            textMain: '#eeeef5',
+            textMuted: 'rgba(238,238,245,0.58)',
+            masteryGreen: '#10b981',
+            masteryGold: '#f5a623',
+            bankBlue: '#006AFF',
+            bankCyan: '#00d4aa',
+            rose: '#ff4d6d'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            head: ['Syne', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          backgroundImage: {
+            'cyber-grid': 'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+          },
+          animation: {
+            'marquee': 'marquee 30s linear infinite transform-gpu',
+            'float': 'float 6s ease-in-out infinite transform-gpu',
+            'float-fast': 'float 3s ease-in-out infinite transform-gpu',
+            'spin-slow': 'spin 20s linear infinite transform-gpu',
+            'shimmer': 'shimmer 3s linear infinite',
+            'equalizer': 'equalizer 1s ease-in-out infinite alternate transform-gpu',
+          },
+          keyframes: {
+            marquee: { '0%': { transform: 'translate3d(0,0,0)' }, '100%': { transform: 'translate3d(-50%,0,0)' } },
+            float: { '0%, 100%': { transform: 'translate3d(0,0,0)' }, '50%': { transform: 'translate3d(0,-12px,0)' } },
+            shimmer: { '0%': { backgroundPosition: '200% center' }, '100%': { backgroundPosition: '-200% center' } },
+            equalizer: { '0%': { transform: 'scaleY(0.3)' }, '100%': { transform: 'scaleY(1)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .glass-nav { @apply bg-background/80 backdrop-blur-xl border-b border-border supports-[backdrop-filter]:bg-background/60; }
+      .glass-card { @apply bg-surface/90 backdrop-blur-xl border border-border rounded-3xl overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.5)]; }
+      
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .chat-scroll::-webkit-scrollbar { width: 4px; }
+      .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+      .chat-scroll::-webkit-scrollbar-thumb { background: rgba(109,99,255,0.5); border-radius: 10px; }
+      
+      /* Animaciones de revelado por hardware */
+      .reveal { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+      .reveal.active { opacity: 1; transform: translate3d(0, 0, 0); }
+      .reveal-delay-1 { transition-delay: 100ms; }
+      .reveal-delay-2 { transition-delay: 200ms; }
+      
+      /* Transiciones entre vistas SPA */
+      .view-section { display: none; opacity: 0; transform: scale(0.98); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); will-change: opacity, transform; filter: blur(3px); }
+      .view-section.active { display: block; opacity: 1; transform: scale(1); filter: blur(0); }
+      
+      .bento-content { @apply relative w-full h-full bg-[#0a0f1c] rounded-[calc(1.5rem-2px)] z-10; }
+      
+      /* Safearas iPhone */
+      .pt-safe { padding-top: env(safe-area-inset-top); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+      /* Accordion FAQ */
+      .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+      .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 1.5rem; }
+      .faq-item.open .faq-icon { transform: rotate(180deg); }
+    }
+    
+    .bg-grid { background-size: 40px 40px; }
+    .typing-dot { animation: typing 1.4s infinite ease-in-out both; will-change: transform; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+    .terminal-cursor::after { content: '▋'; animation: blink 1s step-start infinite; color: #ea580c; text-shadow: 0 0 10px #ea580c; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Phone Mockup 3D CSS */
+    .phone-mockup {
+      box-shadow: inset 0 0 0 6px #1f2937, inset 0 0 0 8px #000, 0 25px 50px -12px rgba(0, 0, 0, 1);
+    }
+  </style>
+</head>
+<body class="bg-background text-textMain font-sans antialiased overflow-x-hidden w-full relative selection:bg-accent/40 selection:text-white pt-safe pb-safe">
+
+  <!-- Música de fondo oculta -->
+  <audio id="bg-music" loop preload="none">
+    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_51a3fb3b18.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Textura y Ruido -->
+  <div class="fixed inset-0 bg-cyber-grid bg-grid opacity-30 pointer-events-none z-[-1] transform-gpu mask-image-[radial-gradient(ellipse_at_center,black,transparent)]"></div>
+  <div class="fixed inset-0 z-[-1] opacity-[0.03] pointer-events-none transform-gpu" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22300%22 height=%22300%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'); mix-blend-mode: overlay;"></div>
+
+  <!-- ================= NAV DE ALTO RENDIMIENTO ================= -->
+  <nav id="navbar" class="fixed top-0 w-full z-[100] glass-nav transition-all duration-300 transform-gpu pt-safe shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between">
+      <a href="#home" aria-label="Asio Home" class="flex-shrink-0 flex items-center gap-3 group relative z-20">
+        <div class="absolute inset-0 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center font-head font-extrabold text-white text-lg shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-transform">A</div>
+        <span class="font-head font-extrabold text-xl md:text-2xl tracking-tighter text-white">Asio</span>
+      </a>
+      
+      <ul class="hidden md:flex items-center gap-8 font-medium text-sm text-textMuted tracking-wide">
+        <li><a href="#home" id="nav-home" class="nav-link text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all" data-i18n="nav.vibe">Platform</a></li>
+        <li><a href="#mastery" id="nav-mastery" class="nav-link hover:text-white transition-all" data-i18n="nav.mastery">Mastery</a></li>
+        <li><a href="#bank" id="nav-bank" class="nav-link hover:text-white transition-all" data-i18n="nav.bank">Bank</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3 md:gap-5 relative z-20">
+        <!-- Language Toggle -->
+        <div class="hidden sm:flex items-center bg-surface border border-border rounded-full p-1 gap-1">
+          <button id="btnES" onclick="setLang('es')" class="px-3 py-1 text-[10px] md:text-xs font-bold rounded-full bg-accent text-white shadow-[0_0_10px_rgba(109,99,255,0.5)] transition-all">ES</button>
+          <button id="btnEN" onclick="setLang('en')" class="px-3 py-1 text-[10px] md:text-xs font-bold rounded-full text-textMuted hover:text-white transition-all">EN</button>
+        </div>
+        <a href="https://app.asiomarketing.com/login" class="hidden lg:block text-sm font-bold text-textMuted hover:text-white transition-colors" target="_blank" data-i18n="nav.login">Sign In</a>
+        <a href="https://app.asiomarketing.com/login" class="px-5 py-2 md:px-6 md:py-2.5 bg-primary text-white hover:bg-primaryHover shadow-[0_0_20px_rgba(234,88,12,0.4)] rounded-full font-bold text-xs md:text-sm transition-all duration-300 transform-gpu active:scale-95" target="_blank" data-i18n="nav.cta">Start Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Navegación Inferior (Mobile Dock) -->
+  <div class="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 w-[92%] max-w-sm bg-surface/95 backdrop-blur-2xl border border-border rounded-full z-50 flex justify-between items-center px-1.5 py-1.5 shadow-[0_20px_50px_rgba(0,0,0,1)] pb-safe transform-gpu">
+    <a href="#home" onclick="handleRouteMobile('#home')" class="mobile-nav-link text-white bg-white/10 px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-bold transition-all w-1/3 text-center shadow-[0_0_15px_rgba(255,255,255,0.1)]">OS</a>
+    <a href="#mastery" onclick="handleRouteMobile('#mastery')" class="mobile-nav-link text-textMuted hover:text-white px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-bold transition-all w-1/3 text-center">Edu</a>
+    <a href="#bank" onclick="handleRouteMobile('#bank')" class="mobile-nav-link text-textMuted hover:text-white px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-bold transition-all w-1/3 text-center">Bank</a>
+  </div>
+
+  <!-- Controlador de Música -->
+  <button id="music-toggle" class="fixed bottom-[85px] md:bottom-8 left-4 md:left-8 z-[150] w-12 h-12 md:w-14 md:h-14 bg-surface/80 backdrop-blur-xl border border-border rounded-full flex items-center justify-center text-textMuted hover:text-white shadow-lg transition-all duration-300 transform-gpu active:scale-95 pb-safe">
+    <div id="music-icon-play"><svg class="w-5 h-5 md:w-6 md:h-6 pl-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div id="music-icon-pause" class="hidden flex gap-1 items-end h-4 md:h-5">
+      <div class="w-1 h-full bg-primary rounded-full animate-equalizer" style="animation-delay: 0.1s"></div>
+      <div class="w-1 h-full bg-accent rounded-full animate-equalizer" style="animation-delay: 0.3s"></div>
+      <div class="w-1 h-full bg-primary rounded-full animate-equalizer" style="animation-delay: 0.2s"></div>
+    </div>
+  </button>
+
+  <main id="app-root" class="min-h-screen w-full overflow-hidden">
+    
+    <!-- ========================================================= -->
+    <!-- VIEW 1: VIBE OS (PLATFORM) - THEME: ORANGE / PURPLE       -->
+    <!-- ========================================================= -->
+    <div id="view-home" class="view-section active w-full">
+      
+      <!-- Ticker Infinito -->
+      <div class="mt-16 md:mt-20 bg-gradient-to-r from-accent/10 via-primary/20 to-accent/10 border-b border-border py-2 overflow-hidden flex whitespace-nowrap transform-gpu">
+        <div class="animate-marquee flex gap-8 md:gap-12 text-[10px] md:text-[11px] font-extrabold tracking-[0.2em] uppercase text-primary drop-shadow-[0_0_8px_rgba(234,88,12,0.6)] items-center">
+          <span class="flex items-center gap-2" data-i18n="ticker.1"><span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span> ARIA Intelligence Active</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.2"><span class="w-1.5 h-1.5 bg-white rounded-full"></span> Webinars · Free Access</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.3"><span class="w-1.5 h-1.5 bg-success rounded-full animate-pulse"></span> WhatsApp Automation</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.5"><span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span> AI Lead Qualification</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.6"><span class="w-1.5 h-1.5 bg-white rounded-full"></span> Meta Ads Intelligence</span>
+          <!-- Loops -->
+          <span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.1"><span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span> ARIA Intelligence Active</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.2"><span class="w-1.5 h-1.5 bg-white rounded-full"></span> Webinars · Free Access</span><span class="text-border opacity-50">◆</span>
+          <span class="flex items-center gap-2" data-i18n="ticker.3"><span class="w-1.5 h-1.5 bg-success rounded-full animate-pulse"></span> WhatsApp Automation</span>
+        </div>
+      </div>
+
+      <!-- HERO + VIDEO PRINCIPAL -->
+      <section class="relative pt-16 pb-20 md:pt-28 md:pb-32 px-5 flex flex-col items-center justify-center text-center w-full">
+        <!-- Glows -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] md:w-[800px] md:h-[800px] bg-primary/20 blur-[120px] rounded-full pointer-events-none transform-gpu"></div>
+        <div class="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-accent/15 blur-[100px] rounded-full pointer-events-none transform-gpu"></div>
+
+        <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 md:gap-3 px-4 py-1.5 md:px-5 md:py-2 rounded-full border border-primary/40 bg-primary/10 backdrop-blur-xl text-primary text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(234,88,12,0.2)]">
+              <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#ea580c]"></span> 
+              <span data-i18n="hero.badge">ARIA Core v3.0 · Intelligent Marketing Platform</span>
+            </div>
+          </div>
+          
+          <h1 class="reveal reveal-delay-1 font-head text-[3.2rem] leading-[1.05] sm:text-6xl md:text-[6.5rem] font-extrabold tracking-tighter mb-6 w-full">
+            <span class="text-white block drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]" data-i18n="hero.headline-1">Grow Beyond</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-shimmer drop-shadow-[0_0_30px_rgba(234,88,12,0.4)] block" data-i18n="hero.headline-2">What You Thought Was Possible</span>
+          </h1>
+          
+          <p class="reveal reveal-delay-2 text-[15px] md:text-xl text-textMuted max-w-[95%] md:max-w-2xl leading-relaxed mb-8 md:mb-12 font-light" data-i18n="hero.sub">
+            Asio combines AI intelligence, automation, and community to help ambitious brands across LATAM build consistent, scalable growth systems.
+          </p>
+
+          <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 w-full px-2 sm:w-auto">
+            <a href="https://app.asiomarketing.com/login" target="_blank" class="w-full sm:w-auto px-8 py-4 md:px-10 md:py-5 bg-primary text-white rounded-full font-bold text-sm md:text-base transition-all shadow-[0_10px_30px_rgba(234,88,12,0.4)] active:scale-95 flex items-center justify-center gap-2 hover:bg-primaryHover">
+              <span data-i18n="hero.cta-1">Begin Your Growth</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="#webinars" class="w-full sm:w-auto px-8 py-4 border border-border text-textMuted hover:text-white hover:bg-surface rounded-full font-bold text-sm md:text-base transition-all active:scale-95 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> <span data-i18n="hero.cta-2">Watch Live Webinars</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- MOCKUP VIDEO DASHBOARD (Desktop/Tablet Main View) -->
+        <div class="reveal relative w-[95%] md:w-full max-w-5xl mt-16 md:mt-24 z-20 mx-auto perspective-1000">
+          <div class="glass-card p-[2px] shadow-[0_30px_80px_rgba(0,0,0,0.8),0_0_60px_rgba(234,88,12,0.2)] group relative transform-gpu md:hover:-rotate-x-2 transition-transform duration-700 bg-gradient-to-b from-border to-transparent">
+            <div class="bento-content overflow-hidden flex flex-col">
+              <div class="bg-[#0a0f1c] px-4 py-3 md:px-5 md:py-3 flex items-center border-b border-border shrink-0 z-20">
+                <div class="flex gap-1.5 md:gap-2 shrink-0">
+                  <div class="w-3 h-3 rounded-full bg-rose/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-masteryGold/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-success/80"></div>
+                </div>
+                <div class="mx-auto px-4 py-1 rounded-md bg-background text-[10px] md:text-xs text-textMuted font-mono border border-border flex items-center gap-2 truncate max-w-[60%] md:max-w-none shadow-inner">
+                  <svg class="w-3 h-3 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                  <span class="truncate">app.asiomarketing.com/dashboard</span>
+                </div>
+                <div class="w-10"></div>
+              </div>
+              
+              <div class="relative bg-[#02040A] aspect-[16/10] md:aspect-video w-full overflow-hidden">
+                <div class="absolute inset-0 bg-primary/5 mix-blend-overlay z-10 pointer-events-none"></div>
+                <!-- El video real requerido -->
+                <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-90 transition-opacity duration-1000 relative z-0">
+                  <source src="https://asio-website-video-resources.s3.us-east-1.amazonaws.com/1210_lossless.mp4" type="video/mp4" />
+                </video>
+                <div class="absolute bottom-0 inset-x-0 h-1/3 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10 pointer-events-none"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIRAL REEL / SOCIAL PROOF (Phone Mockup) -->
+      <section class="py-16 md:py-24 px-5 relative z-20 w-full border-t border-border bg-surface/30 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-20">
+          
+          <div class="w-full md:w-1/2 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border bg-surface text-textMuted text-[10px] font-bold uppercase tracking-widest mb-4 shadow-sm">
+              <svg class="w-3 h-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+              Social Proof
+            </div>
+            <h2 class="font-head text-3xl md:text-5xl font-extrabold mb-5 text-white leading-tight">Resultados Reales.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Viralidad Auténtica.</span></h2>
+            <p class="text-textMuted text-base md:text-lg leading-relaxed mb-8 font-light">Mira cómo los operadores de Asio están hackeando el crecimiento en plataformas sociales con nuestro ecosistema.</p>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-background border border-border p-5 rounded-2xl shadow-inner">
+                <div class="text-3xl font-head font-bold text-white mb-1 drop-shadow-[0_0_10px_rgba(234,88,12,0.3)]">1.2M+</div>
+                <div class="text-[10px] text-textMuted uppercase tracking-widest font-bold">Vistas Orgánicas</div>
+              </div>
+              <div class="bg-background border border-border p-5 rounded-2xl shadow-inner">
+                <div class="text-3xl font-head font-bold text-white mb-1 drop-shadow-[0_0_10px_rgba(109,99,255,0.3)]">18.4%</div>
+                <div class="text-[10px] text-textMuted uppercase tracking-widest font-bold">Conversión a Lead</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2 flex justify-center reveal reveal-delay-1 perspective-1000">
+            <!-- Glassmorphism Phone Wrapper -->
+            <div class="relative group transform-gpu md:rotate-y-[-12deg] hover:rotate-y-0 transition-transform duration-700">
+               <div class="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-rose rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-50 transition duration-1000 animate-pulse pointer-events-none"></div>
+               
+               <div class="phone-mockup relative bg-[#05050a] p-[10px] rounded-[2.8rem] flex items-center justify-center z-10 border border-white/10">
+                   <!-- Screen -->
+                   <div class="w-[267px] h-[476px] rounded-[2.2rem] overflow-hidden bg-surface relative z-10">
+                     <!-- Dynamic Island -->
+                     <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-7 bg-black rounded-full z-30 shadow-[inset_0_0_4px_rgba(255,255,255,0.2)]"></div>
+                     <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1200132981892398%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden; width:100%; height:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" class="absolute inset-0 z-20"></iframe>
+                   </div>
+               </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WHO IT'S FOR / COMMUNITY PILLS -->
+      <section class="py-20 md:py-32 px-5 bg-background">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 font-head font-bold text-[10px] tracking-widest uppercase text-primary mb-4">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> <span data-i18n="community.label">Who It's For</span>
+            </div>
+            <h2 class="font-head text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight" data-i18n="community.title">Built for Every Ambitious Brand</h2>
+            <p class="text-textMuted text-sm md:text-base font-light mb-8" data-i18n="community.sub">Join thousands of entrepreneurs across LATAM who are already growing with the Asio ecosystem.</p>
+            
+            <div class="flex flex-wrap gap-2 md:gap-3">
+              <span class="bg-surface border border-border px-4 py-2 rounded-full text-xs font-medium text-textMuted hover:text-white hover:border-primary transition-colors flex items-center gap-2"><svg class="w-3 h-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg> <span data-i18n="c.real-estate">Real Estate Brokers</span></span>
+              <span class="bg-surface border border-border px-4 py-2 rounded-full text-xs font-medium text-textMuted hover:text-white hover:border-accent transition-colors flex items-center gap-2"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg> <span data-i18n="c.insurance">Insurance Agents</span></span>
+              <span class="bg-surface border border-border px-4 py-2 rounded-full text-xs font-medium text-textMuted hover:text-white hover:border-masteryGold transition-colors flex items-center gap-2"><svg class="w-3 h-3 text-masteryGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg> <span data-i18n="c.coaches">Business Coaches</span></span>
+              <span class="bg-surface border border-border px-4 py-2 rounded-full text-xs font-medium text-textMuted hover:text-white hover:border-primary transition-colors flex items-center gap-2"><svg class="w-3 h-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg> <span data-i18n="c.saas">SaaS Companies</span></span>
+              <span class="bg-surface border border-border px-4 py-2 rounded-full text-xs font-medium text-textMuted hover:text-white hover:border-rose transition-colors flex items-center gap-2"><svg class="w-3 h-3 text-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span data-i18n="c.travel">Travel Agents</span></span>
+            </div>
+          </div>
+          
+          <div class="reveal reveal-delay-1">
+            <div class="glass-card p-6 md:p-8 border-border bg-surface/50 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+              <div class="font-head font-bold text-[10px] md:text-xs tracking-widest uppercase text-textMuted mb-6" data-i18n="community.stats-label">Community Pulse</div>
+              <div class="flex flex-col gap-5">
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs md:text-sm text-textMuted font-light" data-i18n="comm.wb">Webinar Attendance Rate</span>
+                    <span class="font-head font-bold text-sm md:text-base text-primary">94%</span>
+                  </div>
+                  <div class="h-1.5 bg-background rounded-full overflow-hidden border border-border"><div class="w-[94%] h-full bg-primary rounded-full shadow-[0_0_10px_#ea580c]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs md:text-sm text-textMuted font-light" data-i18n="comm.leads">Lead Qualification Accuracy</span>
+                    <span class="font-head font-bold text-sm md:text-base text-accent">98%</span>
+                  </div>
+                  <div class="h-1.5 bg-background rounded-full overflow-hidden border border-border"><div class="w-[98%] h-full bg-accent rounded-full shadow-[0_0_10px_#6d63ff]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs md:text-sm text-textMuted font-light" data-i18n="comm.roas">ROAS Improvement (avg)</span>
+                    <span class="font-head font-bold text-sm md:text-base text-masteryGold">4.2x</span>
+                  </div>
+                  <div class="h-1.5 bg-background rounded-full overflow-hidden border border-border"><div class="w-[80%] h-full bg-masteryGold rounded-full shadow-[0_0_10px_#f5a623]"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEVSECOPS TERMINAL (TECH) -->
+      <section class="py-16 md:py-24 px-4 md:px-6 relative z-10 w-full overflow-hidden border-t border-border/30 bg-[#050810]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
+           <div class="w-full md:w-1/2 reveal">
+             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border bg-surface text-textMuted text-[10px] font-bold uppercase tracking-widest mb-4">
+               <svg class="w-3 h-3 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+               Infrastructure
+             </div>
+             <h2 class="font-head text-3xl md:text-5xl font-extrabold mb-5 text-white leading-tight">Zero-BS <br/><span class="text-primary drop-shadow-[0_0_10px_rgba(234,88,12,0.4)]">DevSecOps</span></h2>
+             <p class="text-textMuted text-sm md:text-lg leading-relaxed mb-8 font-light" data-i18n="tech.sub">Código puro y estático. Tu infraestructura alojada en el Edge, sin dependencias inútiles que rompan la conversión móvil.</p>
+             <ul class="space-y-3 font-mono text-xs text-textMain">
+               <li class="flex items-center gap-3 bg-surface/50 p-3 rounded-xl border border-border/40"><div class="w-2 h-2 rounded-full bg-success"></div> <span data-i18n="tech.p1.title">Sub-1s LCP on 3G</span></li>
+               <li class="flex items-center gap-3 bg-surface/50 p-3 rounded-xl border border-border/40"><div class="w-2 h-2 rounded-full bg-success"></div> <span data-i18n="tech.p2.title">Edge-First CDN</span></li>
+               <li class="flex items-center gap-3 bg-surface/50 p-3 rounded-xl border border-border/40"><div class="w-2 h-2 rounded-full bg-success"></div> <span data-i18n="tech.p3.title">Enterprise Security</span></li>
+             </ul>
+           </div>
+           
+           <div class="w-full md:w-1/2 reveal reveal-delay-1 perspective-1000">
+             <div class="glass-card rounded-2xl overflow-hidden border-border/50 bg-[#0a0f1c] shadow-[0_20px_50px_rgba(0,0,0,0.8)] transform-gpu md:rotate-y-[-5deg] md:hover:rotate-y-0 transition-transform duration-700">
+               <div class="bg-[#02040a] px-4 py-3 border-b border-border/50 flex items-center justify-between">
+                 <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-rose"></div><div class="w-3 h-3 rounded-full bg-masteryGold"></div><div class="w-3 h-3 rounded-full bg-success"></div></div>
+                 <span class="font-mono text-[10px] text-textMuted opacity-70">bash --asio</span>
+                 <div class="w-10"></div>
+               </div>
+               <div class="p-5 md:p-8 font-mono text-[11px] md:text-[13px] leading-loose text-textMuted overflow-x-auto h-[250px]">
+                 <p class="text-primary mb-2">$ git clone https://github.com/asio-growth.git</p>
+                 <p class="mb-2 opacity-60">Cloning into 'asio-growth'...</p>
+                 <p class="text-primary mb-2">$ npm run build:edge</p>
+                 <p class="text-success mb-1">✔ ARIA Intelligence compiled.</p>
+                 <p class="text-success mb-2">✔ WhatsApp API bridge ready.</p>
+                 <p class="text-white flex items-center gap-2 terminal-cursor mt-4"><span class="w-2 h-2 bg-success rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span> System Ready.</p>
+               </div>
+             </div>
+           </div>
+        </div>
+      </section>
+
+      <!-- AI ADS GENERATOR -->
+      <section id="ai-demo" class="py-20 md:py-32 px-4 relative z-10 border-t border-border/30 bg-[#0B1120] overflow-hidden">
+        <div class="absolute top-0 right-0 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] bg-accent/10 blur-[100px] rounded-full pointer-events-none transform-gpu"></div>
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 border border-accent/30 text-accent mb-6 shadow-[0_0_20px_rgba(109,99,255,0.2)]">
+            <svg class="w-7 h-7 drop-shadow-[0_0_8px_#6d63ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h2 class="font-head text-3xl md:text-5xl font-extrabold mb-4 text-white tracking-tighter">Generador <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">IA</span></h2>
+          <p class="text-textMuted text-sm md:text-lg font-light mb-10">Ingresa tu producto. ARIA creará la estructura publicitaria lista para Meta Ads.</p>
+          
+          <div class="glass-card p-5 md:p-10 bg-[#050810]/80 shadow-[0_20px_40px_rgba(0,0,0,0.8)] border-accent/20">
+            <div class="flex flex-col gap-4">
+              <input type="text" id="product-input" placeholder="Ej: SaaS de contabilidad..." class="w-full bg-[#02040a] border border-border/80 rounded-xl px-5 py-4 text-white text-sm md:text-base focus:outline-none focus:border-accent transition-all shadow-inner" />
+              <button id="generate-ads-btn" class="w-full bg-gradient-to-r from-accent to-primary text-white py-4 rounded-xl font-bold text-sm md:text-base transition-all active:scale-95 disabled:opacity-50 flex justify-center items-center gap-2">
+                Detonar Magia <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              </button>
+            </div>
+            <div id="ad-loading" class="hidden py-8"><span class="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin inline-block"></span></div>
+            <div id="ad-results" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden mt-8 text-left"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION -->
+      <section class="py-20 px-5 bg-background border-t border-border">
+        <div class="max-w-3xl mx-auto reveal">
+          <div class="text-center mb-10">
+            <span class="font-head text-[10px] text-primary font-bold tracking-widest uppercase mb-2 block" data-i18n="faq.label">FAQ</span>
+            <h2 class="font-head text-3xl md:text-4xl font-extrabold text-white" data-i18n="faq.title">Quick Answers</h2>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="faq-item bg-surface border border-border rounded-2xl overflow-hidden cursor-pointer transition-colors hover:border-primary/50" onclick="toggleFaq(this)">
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-head font-bold text-white text-sm md:text-base" data-i18n="faq.1.q">¿Qué es exactamente Asio?</span>
+                <svg class="faq-icon w-5 h-5 text-textMuted transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+              <div class="faq-answer px-5 text-sm text-textMuted font-light"><span data-i18n="faq.1.a">Ecosistema de marketing inteligente...</span></div>
+            </div>
+            <div class="faq-item bg-surface border border-border rounded-2xl overflow-hidden cursor-pointer transition-colors hover:border-primary/50" onclick="toggleFaq(this)">
+              <div class="p-5 flex items-center justify-between">
+                <span class="font-head font-bold text-white text-sm md:text-base" data-i18n="faq.3.q">¿Cómo califica ARIA mis leads?</span>
+                <svg class="faq-icon w-5 h-5 text-textMuted transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+              <div class="faq-answer px-5 text-sm text-textMuted font-light"><span data-i18n="faq.3.a">Procesa el lenguaje natural en tiempo real...</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: MASTERY (EDUCATION) - THEME: GREEN / GOLD         -->
+    <!-- ========================================================= -->
+    <div id="view-mastery" class="view-section pt-16 md:pt-20 w-full">
+      <section class="py-20 md:py-32 px-5 text-center bg-[#02040A] relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] md:w-[800px] md:h-[800px] bg-masteryGreen/10 blur-[100px] rounded-full pointer-events-none transform-gpu"></div>
+        <div class="max-w-4xl mx-auto reveal relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-masteryGreen/30 bg-masteryGreen/10 text-masteryGreen text-[10px] font-bold uppercase tracking-widest mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-masteryGreen animate-pulse"></span> Programas Elite
+          </div>
+          <h1 class="font-head text-5xl sm:text-6xl md:text-[7rem] font-extrabold mb-6 text-white tracking-tighter leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">Asio <span class="text-transparent bg-clip-text bg-gradient-to-r from-masteryGreen to-masteryGold drop-shadow-[0_0_20px_rgba(245,166,35,0.3)]">Mastery</span></h1>
+          <p class="text-base md:text-xl text-textMuted mb-10 font-light max-w-2xl mx-auto" data-i18n="mastery.sub">Arquitectura de conocimiento para el 1%. Instala las habilidades que generan capital masivo.</p>
+          <a href="https://app.asiomarketing.com/login" target="_blank" class="inline-block px-8 py-4 bg-masteryGreen hover:bg-[#0ea5e9] text-white rounded-full font-bold text-sm transition-all shadow-[0_10px_20px_rgba(16,185,129,0.3)] active:scale-95" data-i18n="mastery.cta">Desbloquear Terminal</a>
+        </div>
+      </section>
+
+      <!-- Bento de Mastery -->
+      <section class="py-12 md:py-24 px-4 w-full max-w-6xl mx-auto border-t border-border">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <div class="reveal bento-glow glass-card p-[2px] shadow-lg bg-[#0B1120]">
+            <div class="bento-content p-6 md:p-10 flex flex-col items-center text-center h-full border border-border hover:border-masteryGreen/50 transition-colors">
+              <div class="w-12 h-12 rounded-2xl bg-masteryGreen/10 text-masteryGreen flex items-center justify-center mb-5 border border-masteryGreen/20 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                <svg class="w-6 h-6 drop-shadow-[0_0_8px_#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><circle cx="12" cy="12" r="6" stroke-width="1.5"/></svg>
+              </div>
+              <h3 class="font-head text-xl font-bold text-white mb-2">Máquina de Ventas</h3>
+              <p class="text-textMuted text-xs md:text-sm mb-6 flex-1 font-light">Domina Meta Ads. Segmentación precisa sin quemar presupuesto.</p>
+              <div class="text-masteryGreen text-xs font-bold bg-masteryGreen/10 px-4 py-1.5 rounded-lg border border-masteryGreen/20">$4,999 MXN</div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1 bento-glow glass-card p-[2px] shadow-lg bg-[#0B1120]">
+            <div class="bento-content p-6 md:p-10 flex flex-col items-center text-center h-full border border-masteryGold/30 bg-[radial-gradient(ellipse_at_top,rgba(245,166,35,0.05),transparent_70%)] shadow-[inset_0_0_30px_rgba(245,166,35,0.05)]">
+              <div class="w-12 h-12 rounded-2xl bg-masteryGold/10 text-masteryGold flex items-center justify-center mb-5 border border-masteryGold/20 shadow-[0_0_15px_rgba(245,166,35,0.3)]">
+                <svg class="w-6 h-6 drop-shadow-[0_0_8px_#f5a623]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <h3 class="font-head text-xl font-bold text-white mb-2">Embudos & ARIA</h3>
+              <p class="text-textMuted text-xs md:text-sm mb-6 flex-1 font-light">Crea bots hiper-automatizados usando lógica propietaria.</p>
+              <div class="text-masteryGold text-xs font-bold bg-masteryGold/10 px-4 py-1.5 rounded-lg border border-masteryGold/20">$7,499 MXN</div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-2 bento-glow glass-card p-[2px] shadow-lg bg-[#0B1120]">
+            <div class="bento-content p-6 md:p-10 flex flex-col items-center text-center h-full border border-border hover:border-masteryGreen/50 transition-colors">
+              <div class="w-12 h-12 rounded-2xl bg-masteryGreen/10 text-masteryGreen flex items-center justify-center mb-5 border border-masteryGreen/20 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                <svg class="w-6 h-6 drop-shadow-[0_0_8px_#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+              </div>
+              <h3 class="font-head text-xl font-bold text-white mb-2">Cierre Operativo</h3>
+              <p class="text-textMuted text-xs md:text-sm mb-6 flex-1 font-light">Protocolos de ventas agresivos y gestión matemática.</p>
+              <div class="text-masteryGreen text-xs font-bold bg-masteryGreen/10 px-4 py-1.5 rounded-lg border border-masteryGreen/20">Pro Access</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MASTERY REVIEWS (Added via Migration) -->
+      <section class="py-16 md:py-24 px-5 bg-[#02040A] border-t border-border/30 relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12 reveal">
+            <h3 class="font-head text-2xl md:text-3xl font-bold text-white mb-4" data-i18n="reviews.title">Voces de la Comunidad</h3>
+            <p class="text-textMuted text-sm md:text-base" data-i18n="reviews.sub">Ellos ya escalaron sus resultados con Asio Mastery.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Review 1: Ellery -->
+            <div class="glass-card p-6 bg-surface/30 hover:bg-surface/50 transition-colors reveal">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-rose flex items-center justify-center font-bold text-white text-sm shadow-md">E</div>
+                <div><div class="text-white font-bold text-sm">Ellery</div><div class="text-xs text-textMuted" data-i18n="c.real-estate">Real Estate</div></div>
+              </div>
+              <p class="text-textMuted text-xs leading-relaxed italic">"La estructura de campañas que aprendí aquí cambió mi negocio. Pasé de leads basura a ventas cerradas cada semana."</p>
+              <div class="flex gap-0.5 mt-3 text-masteryGold text-[10px]">★★★★★</div>
+            </div>
+             <!-- Review 2: José -->
+            <div class="glass-card p-6 bg-surface/30 hover:bg-surface/50 transition-colors reveal reveal-delay-1">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-bankCyan flex items-center justify-center font-bold text-white text-sm shadow-md">J</div>
+                <div><div class="text-white font-bold text-sm">José</div><div class="text-xs text-textMuted" data-i18n="c.insurance">Seguros</div></div>
+              </div>
+              <p class="text-textMuted text-xs leading-relaxed italic">"El módulo de automatización con WhatsApp es oro puro. Ahorro 4 horas diarias y cierro más pólizas."</p>
+              <div class="flex gap-0.5 mt-3 text-masteryGold text-[10px]">★★★★★</div>
+            </div>
+             <!-- Review 3: Manuel -->
+            <div class="glass-card p-6 bg-surface/30 hover:bg-surface/50 transition-colors reveal reveal-delay-2">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-masteryGreen to-success flex items-center justify-center font-bold text-white text-sm shadow-md">M</div>
+                <div><div class="text-white font-bold text-sm">Manuel</div><div class="text-xs text-textMuted">E-commerce</div></div>
+              </div>
+              <p class="text-textMuted text-xs leading-relaxed italic">"ROAS de 2.5x a 6x en un mes. La estrategia de escalado es contraintuitiva pero funciona brutalmente."</p>
+              <div class="flex gap-0.5 mt-3 text-masteryGold text-[10px]">★★★★★</div>
+            </div>
+             <!-- Review 4: Lili -->
+            <div class="glass-card p-6 bg-surface/30 hover:bg-surface/50 transition-colors reveal reveal-delay-3">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-orange-500 flex items-center justify-center font-bold text-white text-sm shadow-md">L</div>
+                <div><div class="text-white font-bold text-sm">Lili</div><div class="text-xs text-textMuted" data-i18n="c.coaches">Coach</div></div>
+              </div>
+              <p class="text-textMuted text-xs leading-relaxed italic">"Asio no es un curso, es un sistema operativo mental. Entendí por fin cómo vender High Ticket sin perseguir clientes."</p>
+              <div class="flex gap-0.5 mt-3 text-masteryGold text-[10px]">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEBINARS (Integrado en Mastery) -->
+      <section id="webinars" class="py-16 md:py-24 px-5 relative z-10 border-t border-border bg-[#050810]">
+         <div class="max-w-5xl mx-auto flex flex-col items-center">
+            <div class="reveal text-center mb-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-rose/30 bg-rose/10 text-rose text-[10px] font-bold uppercase tracking-widest mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose animate-pulse shadow-[0_0_8px_#ff4d6d]"></span> <span data-i18n="webinars.live-badge">Live Community</span>
+              </div>
+              <h2 class="font-head text-3xl md:text-4xl font-extrabold text-white mb-3" data-i18n="webinars.title">Scale Faster, Together</h2>
+              <p class="text-textMuted text-sm font-light max-w-xl">Aprende estrategias de generación de leads con IA en vivo.</p>
+            </div>
+
+            <div class="reveal reveal-delay-1 w-full max-w-3xl glass-card p-6 md:p-10 border border-masteryGold/30 bg-surface shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,166,35,0.1),transparent_70%)] pointer-events-none"></div>
+              <div class="relative z-10">
+                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-2" data-i18n="webinars.next-title">Daily Webinar</h3>
+                <p class="text-textMuted text-sm" data-i18n="webinars.next-sub">Learn from pros. Build with AI.</p>
+              </div>
+
+              <!-- Countdown Minimalista -->
+              <div class="flex items-center gap-3 relative z-10 shrink-0">
+                <div class="flex flex-col items-center bg-[#02040a] px-3 py-2 rounded-lg border border-border"><span id="cd-days" class="font-mono font-bold text-lg text-white">00</span><span class="text-[8px] text-textMuted">DAYS</span></div>
+                <div class="flex flex-col items-center bg-[#02040a] px-3 py-2 rounded-lg border border-border"><span id="cd-hours" class="font-mono font-bold text-lg text-white">00</span><span class="text-[8px] text-textMuted">HRS</span></div>
+                <div class="flex flex-col items-center bg-[#02040a] px-3 py-2 rounded-lg border border-border"><span id="cd-mins" class="font-mono font-bold text-lg text-white">00</span><span class="text-[8px] text-textMuted">MIN</span></div>
+              </div>
+            </div>
+            
+            <div class="mt-8 flex gap-4 reveal reveal-delay-2 relative z-10">
+              <a href="https://us06web.zoom.us/webinar/register/WN_O-S0gAelQbmiBWg1_wwssg" target="_blank" class="px-6 py-3 bg-white text-black font-bold text-sm rounded-xl active:scale-95 transition-transform" data-i18n="webinars.register">Register Free</a>
+            </div>
+         </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: BANK (FINANCE) - THEME: BLUE / CYAN               -->
+    <!-- ========================================================= -->
+    <div id="view-bank" class="view-section pt-16 md:pt-20 w-full">
+      <section class="py-20 md:py-32 px-5 text-center bg-[#0B1120] relative overflow-hidden">
+        <div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-bankBlue/20 blur-[150px] rounded-full pointer-events-none transform-gpu"></div>
+        <div class="max-w-4xl mx-auto reveal relative z-10">
+          <h1 class="font-head text-5xl md:text-[7rem] font-extrabold mb-6 text-white tracking-tighter leading-none drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]" data-i18n="bank.title">Asio <span class="text-transparent bg-clip-text bg-gradient-to-r from-bankBlue to-bankCyan drop-shadow-[0_0_20px_rgba(0,106,255,0.5)]">Bank</span></h1>
+          <p class="text-base md:text-xl text-textMuted mb-12 font-light" data-i18n="bank.sub">Tu socio financiero. Farmea créditos al pulverizar metas de negocio.</p>
+          
+          <div class="glass-card p-[2px] max-w-sm mx-auto text-left shadow-[0_20px_40px_rgba(0,106,255,0.15)]">
+             <div class="bento-content p-6 md:p-8 bg-[#050810] border border-bankBlue/30">
+               <div class="flex justify-between items-center mb-6">
+                 <h3 class="text-textMuted text-xs font-bold uppercase tracking-widest">Terminal Wallet</h3>
+                 <span class="text-bankCyan text-[10px] font-mono bg-bankCyan/10 px-2 py-1 rounded flex items-center gap-1.5 border border-bankCyan/20"><span class="w-1.5 h-1.5 bg-bankCyan rounded-full animate-pulse shadow-[0_0_8px_#00d4aa]"></span> SYNCED</span>
+               </div>
+               <div class="text-5xl md:text-6xl font-head font-extrabold text-white mb-4 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">1,250<span class="text-lg text-textMuted font-normal ml-1">CR</span></div>
+               <div class="w-full bg-surface h-2 rounded-full overflow-hidden border border-border shadow-inner"><div class="bg-gradient-to-r from-bankBlue to-bankCyan w-[62%] h-full rounded-full shadow-[0_0_8px_#00d4aa]"></div></div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 md:py-24 px-4 w-full max-w-4xl mx-auto border-t border-border/50">
+        <div class="flex flex-col gap-4 reveal">
+          <div class="bg-surface/50 border border-border p-5 rounded-2xl flex items-center gap-4 hover:border-bankBlue/40 transition-colors group">
+            <div class="w-12 h-12 rounded-xl bg-bankBlue/10 flex items-center justify-center text-bankBlue shrink-0 border border-bankBlue/20 group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(0,106,255,0.2)]">
+              <svg class="w-6 h-6 drop-shadow-[0_0_8px_#006AFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div class="flex-1"><h4 class="text-white text-sm md:text-base font-bold" data-i18n="cr.1.name">Inversión</h4><p class="text-textMuted text-xs md:text-sm font-light line-clamp-1" data-i18n="cr.1.body">Cashback por $4k en Meta Ads.</p></div>
+            <div class="text-bankCyan text-xs md:text-sm font-bold bg-bankCyan/10 px-3 py-1 rounded-md">+250 CR</div>
+          </div>
+          
+          <div class="bg-surface/50 border border-border p-5 rounded-2xl flex items-center gap-4 hover:border-bankBlue/40 transition-colors group">
+            <div class="w-12 h-12 rounded-xl bg-bankBlue/10 flex items-center justify-center text-bankBlue shrink-0 border border-bankBlue/20 group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(0,106,255,0.2)]">
+              <svg class="w-6 h-6 drop-shadow-[0_0_8px_#006AFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            </div>
+            <div class="flex-1"><h4 class="text-white text-sm md:text-base font-bold" data-i18n="cr.2.name">Adquisición Alpha</h4><p class="text-textMuted text-xs md:text-sm font-light line-clamp-1" data-i18n="cr.2.body">Tus primeros 50 leads de ARIA.</p></div>
+            <div class="text-bankCyan text-xs md:text-sm font-bold bg-bankCyan/10 px-3 py-1 rounded-md">+250 CR</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#02040A] border-t border-border/40 pt-16 md:pt-24 pb-28 md:pb-10 relative z-10 w-full overflow-hidden">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[200px] bg-primary/5 blur-[100px] pointer-events-none transform-gpu"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div class="col-span-1 md:col-span-1">
+          <div class="font-head font-extrabold text-2xl text-white mb-4">ASIO<span class="text-primary">.</span></div>
+          <p class="text-textMuted text-xs font-light leading-relaxed mb-6">Engineering ecosystem for marketing. Root privileges granted to your growth.</p>
+          <div class="flex gap-3">
+            <a href="https://x.com/ASIOoficial" target="_blank" class="text-textMuted hover:text-white transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://instagram.com/asiomkt" target="_blank" class="text-textMuted hover:text-white transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke-width="2"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"></line></svg></a>
+            <a href="https://linkedin.com/company/asio-marketing" target="_blank" class="text-textMuted hover:text-white transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="https://youtube.com/@AsioMarketing" target="_blank" class="text-textMuted hover:text-white transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Platform</h4>
+          <ul class="space-y-2 text-xs text-textMuted">
+            <li><a href="#home" class="hover:text-primary transition-colors">ARIA Core</a></li>
+            <li><a href="#bank" class="hover:text-primary transition-colors">Asio Bank</a></li>
+            <li><a href="#ai-demo" class="hover:text-primary transition-colors">Ads Generator</a></li>
+            <li><a href="https://app.asiomarketing.com/login" class="hover:text-primary transition-colors">Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Mastery</h4>
+          <ul class="space-y-2 text-xs text-textMuted">
+            <li><a href="#mastery" class="hover:text-primary transition-colors">Sales Machine</a></li>
+            <li><a href="#mastery" class="hover:text-primary transition-colors">Funnels & Auto</a></li>
+            <li><a href="#webinars" class="hover:text-primary transition-colors">Live Webinars</a></li>
+            <li><a href="https://www.asiomarketing.com/en/community" class="hover:text-primary transition-colors">Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Legal</h4>
+          <ul class="space-y-2 text-xs text-textMuted">
+            <li><a href="https://www.asiomarketing.com/terms" target="_blank" class="hover:text-primary transition-colors">Terms of Service</a></li>
+            <li><a href="https://www.asiomarketing.com/en/privacy" target="_blank" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+            <li><a href="https://www.asiomarketing.com/en/partners" target="_blank" class="hover:text-primary transition-colors">Partners</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-border/30 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-textMuted text-[10px] font-light">© 2026 ASIO PLATFORM. ALL RIGHTS RESERVED.</p>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+          <span class="text-[10px] text-textMuted uppercase tracking-widest">Systems Normal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent -->
+  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-8 md:right-auto md:w-96 bg-surface/95 backdrop-blur-xl border border-border/60 p-6 rounded-2xl shadow-2xl z-[200] transform-gpu transition-all duration-500 translate-y-full opacity-0 flex flex-col gap-4">
+    <div class="flex items-start gap-3">
+      <div class="text-primary mt-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+      <div>
+        <h4 class="text-white text-sm font-bold mb-1">Privacy & Data</h4>
+        <p class="text-textMuted text-xs leading-relaxed">We use cookies to enhance the Asio experience and analyze our traffic. No personal data is sold.</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="acceptCookies()" class="flex-1 bg-white text-black text-xs font-bold py-2.5 rounded-lg active:scale-95 transition-transform">Accept All</button>
+      <button onclick="rejectCookies()" class="flex-1 bg-surface border border-border text-textMuted hover:text-white text-xs font-bold py-2.5 rounded-lg active:scale-95 transition-transform">Essential Only</button>
+    </div>
+  </div>
+
+  <script>
+    function acceptCookies() {
+      localStorage.setItem('asio_cookies', 'accepted');
+      hideCookieBanner();
+    }
+    function rejectCookies() {
+      localStorage.setItem('asio_cookies', 'rejected');
+      hideCookieBanner();
+    }
+    function hideCookieBanner() {
+      const banner = document.getElementById('cookie-banner');
+      banner.classList.add('translate-y-full', 'opacity-0');
+      setTimeout(() => banner.style.display = 'none', 500);
+    }
+    // Show banner if not set
+    if (!localStorage.getItem('asio_cookies')) {
+      setTimeout(() => {
+        const banner = document.getElementById('cookie-banner');
+        banner.classList.remove('translate-y-full', 'opacity-0');
+      }, 2000);
+    }
+  </script>
+
+  <!-- ================= ARIA WIDGET (BOTTOM SHEET MÓVIL) ================= -->
+  <div id="asio-bot-root" class="fixed bottom-[85px] md:bottom-8 right-4 md:right-8 z-[200] flex flex-col items-end pointer-events-none">
+    
+    <button id="bot-toggle-btn" class="w-14 h-14 md:w-16 md:h-16 bg-[#050810] border border-accent/40 rounded-full shadow-[0_5px_20px_rgba(109,99,255,0.4)] flex items-center justify-center active:scale-95 transition-transform duration-300 relative group pointer-events-auto transform-gpu">
+      <span class="font-head font-extrabold text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-br from-accent to-primary drop-shadow-[0_0_8px_rgba(109,99,255,0.6)]">A</span>
+      <span class="absolute top-0 right-0 w-3 h-3 bg-success border-2 border-[#050810] rounded-full z-20 shadow-[0_0_5px_#10b981]"></span>
+    </button>
+
+    <div id="bot-chat-window" class="hidden fixed md:absolute bottom-0 right-0 md:bottom-auto w-[100vw] h-[85vh] md:w-[380px] md:h-[600px] bg-[#050810] md:bg-[#050810]/95 backdrop-blur-3xl border-t md:border border-border/60 rounded-t-[2rem] md:rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden transform-gpu translate-y-full md:translate-y-0 md:scale-95 opacity-0 transition-all duration-300 pointer-events-auto z-[300]">
+      
+      <div class="w-full flex justify-center pt-3 pb-1 md:hidden bg-[#02040A] cursor-pointer" id="drag-handle">
+        <div class="w-10 h-1.5 bg-border rounded-full"></div>
+      </div>
+
+      <div class="bg-[#02040A] px-5 py-4 border-b border-border/50 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-background border border-accent/30 flex items-center justify-center font-head font-bold text-lg text-accent shadow-[0_0_10px_rgba(109,99,255,0.2)]">A</div>
+          <div>
+            <h3 class="font-head font-bold text-sm text-white">ARIA <svg class="w-3 h-3 inline text-accent animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></h3>
+            <p class="text-success text-[9px] font-bold uppercase tracking-widest mt-0.5" data-i18n="aria.status">Online</p>
+          </div>
+        </div>
+        <button id="bot-close-btn" class="text-textMuted hover:text-white p-2 rounded-full active:bg-white/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 chat-scroll flex flex-col text-[14px] bg-[#02040A]/50">
+        <div class="flex justify-start">
+          <div class="max-w-[90%] bg-card/80 border border-accent/20 rounded-2xl rounded-tl-sm p-4 text-textMain font-light border-l-2 border-l-accent shadow-md">
+            <span id="ariaGreeting"><strong class="text-white font-bold">ARIA</strong> activada.<br><br>Mi procesador de embudos está listo. Ingresa comando.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-suggestions" class="px-5 pb-3 flex flex-col gap-2 shrink-0">
+        <button class="suggestion-btn text-left text-[12px] px-4 py-2.5 bg-surface border border-border text-textMuted rounded-xl font-medium active:bg-accent/10 transition-colors" data-i18n="aria.q1">Tráfico basura, cero ventas</button>
+        <button class="suggestion-btn text-left text-[12px] px-4 py-2.5 bg-surface border border-border text-textMuted rounded-xl font-medium active:bg-accent/10 transition-colors" data-i18n="aria.q2">Requiero automatización</button>
+      </div>
+
+      <div class="p-4 bg-[#02040A] border-t border-border/50 shrink-0 pb-safe">
+        <form id="chat-form" class="flex items-center gap-2 relative">
+          <input type="text" id="chat-input" placeholder="Comando..." class="flex-1 bg-[#050810] border border-border/60 rounded-xl px-4 py-3 text-[14px] text-white focus:outline-none focus:border-accent transition-all shadow-inner" autocomplete="off" />
+          <button type="submit" id="chat-submit" class="bg-gradient-to-br from-accent to-primary text-white p-3 rounded-xl active:scale-95 disabled:opacity-50 shrink-0 shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-backdrop" class="hidden md:hidden fixed inset-0 bg-black/60 z-[150] opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+
+  <script>
+    // ================= VIEWPORT FIX =================
+    const setVh = () => { document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`); };
+    window.addEventListener('resize', setVh); setVh();
+
+    // ================= AUDIO =================
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const iconPlay = document.getElementById('music-icon-play');
+    const iconPause = document.getElementById('music-icon-pause');
+    let isPlaying = false;
+
+    bgMusic.volume = 0.2; // Ambient level
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      } else {
+        bgMusic.play().catch(e => console.log("Audio prevent:", e));
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        iconPause.classList.add('flex');
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // ================= TRANSLATIONS =================
+    const T = {
+      es: {
+        'nav.vibe': 'Plataforma', 'nav.mastery': 'Mastery', 'nav.bank': 'Bank', 'nav.login': 'Portal', 'nav.cta': 'Iniciar Sistema',
+        'ticker.1': 'ARIA Core Activo', 'ticker.2': 'Oferta LATAM', 'ticker.3': 'WhatsApp Automation', 'ticker.5': 'AI Lead Qualification', 'ticker.6': 'Meta Ads Intelligence', 'ticker.7': 'Edge Deployment LCP',
+        'hero.badge': 'ARIA Core v3.0 · Intelligent Marketing',
+        'hero.headline-1': 'Instala tu', 'hero.headline-2': 'Máquina de Ventas.',
+        'hero.sub': 'Ecosistema de ingeniería para marketing. ARIA Core intercepta, califica y nutre tus leads en piloto automático.',
+        'hero.cta-1': 'Iniciar Arquitectura', 'hero.cta-2': 'Ver Transmisión',
+        'feat.1.title': 'ARIA Intelligence', 'feat.1.body': 'Procesa lenguaje natural en milisegundos. Entrega solo compradores a tu CRM.',
+        'feat.2.title': 'WhatsApp API', 'feat.2.body': 'Automatiza conversaciones a escala.',
+        'feat.3.title': 'Meta Ads Engine', 'feat.3.body': 'Lanza campañas completas con reglas algorítmicas de presupuesto.',
+        'stat.roas': 'Average ROAS',
+        'webinars.live-badge': 'Live Community', 'webinars.title': 'Scale Faster', 'webinars.sub': 'Generación de leads con IA en vivo.',
+        'webinars.next-label': 'Next Session', 'webinars.next-title': 'Daily Webinar', 'webinars.next-sub': 'Construye con IA.',
+        'cd.days': 'Días', 'cd.hours': 'Hrs', 'cd.mins': 'Min', 'cd.secs': 'Seg',
+        'webinars.register': 'Registro Gratis',
+        'community.label': 'Para Quién Es', 'community.title': 'Marcas Ambiciosas', 'community.sub': 'Únete a miles de emprendedores LATAM.',
+        'c.real-estate': 'Real Estate', 'c.insurance': 'Seguros', 'c.coaches': 'Coaches', 'c.saas': 'SaaS', 'c.travel': 'Viajes', 'c.educators': 'Educadores',
+        'community.stats-label': 'Pulse', 'comm.wb': 'Asistencia Webinar', 'comm.leads': 'Precisión ARIA', 'comm.roas': 'Mejora ROAS',
+        'tech.sub': 'Código puro. Tu infraestructura alojada en el Edge.', 'tech.p1.title': 'Sub-1s LCP on 3G', 'tech.p2.title': 'Edge-First CDN', 'tech.p3.title': 'Enterprise Security',
+        'mastery.sub': 'Arquitectura para el 1%. Habilidades que generan capital masivo.', 'mastery.cta': 'Desbloquear',
+        'bank.title': 'Asio Bank', 'bank.sub': 'Farmea créditos al pulverizar metas de negocio.',
+        'cr.1.name': 'Inversión Meta', 'cr.1.body': 'Cashback por $4k en Ads.', 'cr.2.name': 'Alpha Leads', 'cr.2.body': 'Tus primeros 50 leads SQL.',
+        'faq.label': 'FAQ', 'faq.title': 'Quick Answers',
+        'faq.1.q': '¿Qué es Asio?', 'faq.1.a': 'Asio es un ecosistema IA que combina ARIA, WhatsApp, Meta Ads y educación comunitaria.',
+        'faq.3.q': '¿Cómo califica ARIA?', 'faq.3.a': 'Procesa lenguaje natural en tiempo real, puntuando intención. Filtra automáticamente basura.',
+        'aria.status': 'Online', 'aria.q1': 'Tráfico basura', 'aria.q2': 'Requiero automatización'
+      },
+      en: {
+        'nav.vibe': 'Platform', 'nav.mastery': 'Mastery', 'nav.bank': 'Bank', 'nav.login': 'Portal', 'nav.cta': 'Deploy System',
+        'ticker.1': 'ARIA Core Active', 'ticker.2': 'LATAM Offer', 'ticker.3': 'WhatsApp Automation', 'ticker.5': 'AI Lead Qualification', 'ticker.6': 'Meta Ads Intelligence', 'ticker.7': 'Edge Deployment LCP',
+        'hero.badge': 'ARIA Core v3.0 · Intelligent Marketing',
+        'hero.headline-1': 'Build Your', 'hero.headline-2': 'Sales Machine.',
+        'hero.sub': 'Engineering ecosystem for marketing. ARIA Core intercepts, qualifies, and nurtures your leads on autopilot.',
+        'hero.cta-1': 'Initialize', 'hero.cta-2': 'Watch Broadcast',
+        'feat.1.title': 'ARIA Intelligence', 'feat.1.body': 'Processes natural language in ms. Delivers only buyers to CRM.',
+        'feat.2.title': 'WhatsApp API', 'feat.2.body': 'Automate conversations at scale.',
+        'feat.3.title': 'Meta Ads Engine', 'feat.3.body': 'Launch campaigns with algorithmic budget rules.',
+        'stat.roas': 'Average ROAS',
+        'webinars.live-badge': 'Live Community', 'webinars.title': 'Scale Faster', 'webinars.sub': 'Live AI lead generation tactics.',
+        'webinars.next-label': 'Next Session', 'webinars.next-title': 'Daily Webinar', 'webinars.next-sub': 'Build with AI.',
+        'cd.days': 'Days', 'cd.hours': 'Hrs', 'cd.mins': 'Min', 'cd.secs': 'Sec',
+        'webinars.register': 'Register Free',
+        'community.label': 'Who It\'s For', 'community.title': 'Ambitious Brands', 'community.sub': 'Join thousands of LATAM entrepreneurs.',
+        'c.real-estate': 'Real Estate', 'c.insurance': 'Insurance', 'c.coaches': 'Coaches', 'c.saas': 'SaaS', 'c.travel': 'Travel', 'c.educators': 'Educators',
+        'community.stats-label': 'Pulse', 'comm.wb': 'Webinar Attendance', 'comm.leads': 'ARIA Accuracy', 'comm.roas': 'ROAS Improvement',
+        'tech.sub': 'Pure code. Edge-hosted infrastructure.', 'tech.p1.title': 'Sub-1s LCP on 3G', 'tech.p2.title': 'Edge-First CDN', 'tech.p3.title': 'Enterprise Security',
+        'mastery.sub': 'Knowledge architecture for the 1%. Generate massive capital.', 'mastery.cta': 'Unlock',
+        'bank.title': 'Asio Bank', 'bank.sub': 'Farm credits by crushing business goals.',
+        'cr.1.name': 'Meta Investment', 'cr.1.body': 'Cashback for $4k in Ads.', 'cr.2.name': 'Alpha Leads', 'cr.2.body': 'Your first 50 SQL leads.',
+        'faq.label': 'FAQ', 'faq.title': 'Quick Answers',
+        'faq.1.q': 'What is Asio?', 'faq.1.a': 'Asio is an AI ecosystem combining ARIA, WhatsApp, Meta Ads, and education.',
+        'faq.3.q': 'How does ARIA qualify?', 'faq.3.a': 'Processes natural language in real-time. Automatically filters out junk.',
+        'aria.status': 'Online', 'aria.q1': 'Junk traffic', 'aria.q2': 'Need automation'
+      }
+    };
+
+    let currentLang = 'es';
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.setAttribute('lang', lang);
+      document.getElementById('btnES').className = lang === 'es' ? 'px-3 py-1 text-[10px] md:text-xs font-bold rounded-full bg-accent text-white shadow-[0_0_10px_rgba(109,99,255,0.5)] transition-all' : 'px-3 py-1 text-[10px] md:text-xs font-bold rounded-full text-textMuted hover:text-white transition-all';
+      document.getElementById('btnEN').className = lang === 'en' ? 'px-3 py-1 text-[10px] md:text-xs font-bold rounded-full bg-accent text-white shadow-[0_0_10px_rgba(109,99,255,0.5)] transition-all' : 'px-3 py-1 text-[10px] md:text-xs font-bold rounded-full text-textMuted hover:text-white transition-all';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (T[lang][key]) {
+          if(el.tagName === 'SPAN' && el.innerHTML.includes('<svg')) {
+             let temp = document.createElement('div');
+             temp.innerHTML = el.innerHTML;
+             temp.lastChild.textContent = " " + T[lang][key];
+             el.innerHTML = temp.innerHTML;
+          } else { el.textContent = T[lang][key]; }
+        }
+      });
+      
+      const greeting = document.getElementById('ariaGreeting');
+      if (greeting) {
+        greeting.innerHTML = lang === 'es' ? '<strong class="text-white font-bold">ARIA</strong> activada.<br><br>Ingresa comando.' : '<strong class="text-white font-bold">ARIA</strong> activated.<br><br>Enter command.';
+      }
+    }
+
+    // ================= FAQ =================
+    function toggleFaq(el) {
+      const isOp = el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOp) el.classList.add('open');
+    }
+
+    // ================= INTERSECTION OBSERVER =================
+    document.addEventListener("DOMContentLoaded", () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            requestAnimationFrame(() => entry.target.classList.add('active'));
+            observer.unobserve(entry.target); 
+          }
+        });
+      }, { rootMargin: '0px', threshold: 0.05 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+
+    // ================= SPA ROUTER =================
+    function handleRouteMobile(hash) { window.location.hash = hash; }
+    function handleRoute() {
+      const hash = window.location.hash || '#home';
+      let targetView = document.getElementById('view-' + hash.replace('#', '')) || document.getElementById('view-home');
+
+      document.querySelectorAll('.view-section').forEach(el => {
+        if (el !== targetView) {
+          el.classList.remove('active');
+          setTimeout(() => { if (!el.classList.contains('active')) el.style.display = 'none'; }, 300); 
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(el => {
+        el.className = "mobile-nav-link text-textMuted hover:text-white px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-bold transition-all w-1/3 text-center";
+        if(el.getAttribute('href') === hash || (hash === '#home' && el.getAttribute('href') === '#home')) {
+          el.className = "mobile-nav-link text-white bg-white/10 px-5 py-3 rounded-full text-[11px] uppercase tracking-widest font-bold transition-all w-1/3 text-center shadow-[0_0_15px_rgba(255,255,255,0.1)]";
+        }
+      });
+      
+      // Desktop Nav Colors Fix
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.className = "nav-link text-textMuted hover:text-white transition-all";
+        if(el.getAttribute('href') === hash || (hash === '#home' && el.getAttribute('href') === '#home')) {
+          el.className = "nav-link text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all";
+        }
+      });
+
+      if (targetView) {
+        targetView.style.display = 'block';
+        requestAnimationFrame(() => targetView.classList.add('active'));
+      }
+      window.scrollTo(0,0);
+    }
+    window.addEventListener('hashchange', handleRoute);
+    handleRoute();
+
+    // ================= COUNTDOWN =================
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now);
+      let daysUntilMonday = (1 - now.getDay() + 7) % 7;
+      if (daysUntilMonday === 0 && now.getHours() >= 10) daysUntilMonday = 7;
+      target.setDate(now.getDate() + daysUntilMonday);
+      target.setHours(10, 0, 0, 0);
+
+      const diff = target - now;
+      if (diff <= 0) return;
+
+      const pad = n => String(n).padStart(2,'0');
+      const d = document.getElementById('cd-days');
+      if(d) {
+        d.textContent = pad(Math.floor(diff / (1000*60*60*24)));
+        document.getElementById('cd-hours').textContent = pad(Math.floor((diff % (1000*60*60*24)) / (1000*60*60)));
+        document.getElementById('cd-mins').textContent = pad(Math.floor((diff % (1000*60*60)) / (1000*60)));
+      }
+    }
+    setInterval(updateCountdown, 1000);
+
+    // ================= ARIA BOT & API =================
+    // ✅ FIX: API Key is now handled by Netlify Function proxy (/api/gemini)
+    class AsioApiService {
+      async generateContent(payload) {
+        // Adapt Google payload to Proxy payload
+        const messages = payload.contents.map(c => ({
+          role: c.role,
+          content: c.parts[0].text
+        }));
+
+        const body = {
+          messages,
+          system: payload.systemInstruction?.parts?.[0]?.text || "",
+          structured: payload.generationConfig?.responseMimeType === "application/json",
+          responseSchema: payload.generationConfig?.responseSchema
+        };
+
+        const res = await fetch('/api/gemini', { 
+          method: 'POST', 
+          headers: { 'Content-Type': 'application/json' }, 
+          body: JSON.stringify(body) 
+        });
+
+        if(!res.ok) throw new Error('API Err');
+        const data = await res.json();
+        
+        // Return in format expected by existing code
+        return {
+          candidates: [{
+            content: {
+              parts: [{
+                text: data.text || (data.error ? "Error: " + data.error : "")
+              }]
+            }
+          }]
+        };
+      }
+    }
+    const apiService = new AsioApiService();
+
+    const chatWindow = document.getElementById('bot-chat-window');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const backdrop = document.getElementById('mobile-backdrop');
+    let chatHistory = [];
+    const sysInst = { parts: [{ text: "Eres ARIA. Técnica y directa. Usa [HANDOFF] si piden humanos o precios." }] };
+
+    document.getElementById('bot-toggle-btn').addEventListener('click', () => toggleChat(true));
+    document.getElementById('bot-close-btn').addEventListener('click', () => toggleChat(false));
+    document.getElementById('drag-handle').addEventListener('click', () => toggleChat(false));
+    backdrop.addEventListener('click', () => toggleChat(false));
+
+    function toggleChat(show) {
+      if (show) {
+        chatWindow.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          chatWindow.classList.remove('translate-y-full', 'md:scale-95', 'opacity-0');
+          backdrop.classList.add('opacity-100');
+          setTimeout(() => chatInput.focus(), 300);
+        });
+      } else {
+        chatWindow.classList.add('translate-y-full', 'md:scale-95', 'opacity-0');
+        backdrop.classList.remove('opacity-100');
+        chatInput.blur();
+        setTimeout(() => { chatWindow.classList.add('hidden'); backdrop.classList.add('hidden'); }, 300);
+      }
+    }
+
+    const appendMsg = (text, isUser) => {
+      const div = document.createElement('div');
+      div.className = `flex ${isUser ? 'justify-end animate-fade-in' : 'justify-start animate-fade-up'}`;
+      div.innerHTML = `<div class="max-w-[90%] md:max-w-[85%] p-4 text-[13px] rounded-2xl shadow-md ${isUser ? 'bg-gradient-to-br from-surface to-border border border-border/80 text-white rounded-tr-sm' : 'bg-card/90 border border-accent/30 border-l-2 border-l-accent text-textMain rounded-tl-sm backdrop-blur-md'}">${text}</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if(!text) return;
+      
+      document.getElementById('chat-suggestions').style.display = 'none'; 
+      appendMsg(text, true);
+      chatInput.value = '';
+
+      const indId = 'typing-' + Date.now();
+      chatMessages.insertAdjacentHTML('beforeend', `<div id="${indId}" class="flex justify-start"><div class="bg-card/90 border border-accent/30 border-l-2 border-l-accent rounded-2xl rounded-tl-sm px-4 py-3 flex gap-2"><div class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></div><div class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse delay-75"></div><div class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse delay-150"></div></div></div>`);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      try {
+        const p = { contents: [...chatHistory, { role: "user", parts: [{ text }] }], systemInstruction: sysInst };
+        const data = await apiService.generateContent(p);
+        let reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Fallo en red neuronal.";
+        chatHistory.push({ role: "user", parts: [{ text }] }, { role: "model", parts: [{ text: reply }] });
+
+        let handoff = reply.includes("[HANDOFF]");
+        reply = reply.replace(/\[HANDOFF\]/g, "").trim() || "Redirigiendo a equipo.";
+        
+        document.getElementById(indId).remove();
+        const div = document.createElement('div');
+        div.className = 'flex justify-start animate-fade-up';
+        let html = `<div class="max-w-[90%] md:max-w-[85%] bg-card/90 border border-accent/30 border-l-2 border-l-accent text-textMain rounded-2xl rounded-tl-sm p-4 text-[13px] font-light shadow-md"><span class="block">${reply}</span>`;
+        if(handoff) html += `<a href="https://wa.me/529989208702" class="mt-3 flex justify-center items-center gap-2 bg-[#25D366] text-white font-bold py-2.5 rounded-xl active:scale-95 transition-transform w-full">WhatsApp <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>`;
+        div.innerHTML = html + `</div>`;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      } catch (e) {
+        document.getElementById(indId).remove();
+        appendMsg("Latencia de red. [HANDOFF]", false);
+      }
+    });
+
+    document.querySelectorAll('.suggestion-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        chatInput.value = e.target.innerText;
+        document.getElementById('chat-submit').click();
+      });
+    });
+
+    // Ads Generator
+    const genAdsBtn = document.getElementById('generate-ads-btn');
+    if(genAdsBtn) {
+      genAdsBtn.addEventListener('click', async () => {
+        const prod = document.getElementById('product-input').value.trim();
+        if(!prod) return;
+        genAdsBtn.disabled = true;
+        document.getElementById('ad-loading').classList.remove('hidden');
+        document.getElementById('ad-results').classList.add('hidden');
+        document.getElementById('ad-results').innerHTML = '';
+
+        try {
+          const p = { contents: [{ role: "user", parts: [{ text: `2 anuncios cortos para: ${prod}` }] }], generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { ads: { type: "ARRAY", items: { type: "OBJECT", properties: { h: { type: "STRING" }, b: { type: "STRING" } } } } } } } };
+          const data = await apiService.generateContent(p);
+          const txt = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) {
+            JSON.parse(txt).ads.forEach(ad => {
+              const c = document.createElement('div');
+              c.className = "bg-[#02040a] border border-border/80 rounded-2xl p-5 shadow-inner text-left";
+              c.innerHTML = `<span class="text-[10px] text-accent border border-accent/30 px-2 py-1 rounded">Output</span><h4 class="text-white font-bold text-sm mt-3 mb-2">${ad.h}</h4><p class="text-xs text-textMuted">${ad.b}</p>`;
+              document.getElementById('ad-results').appendChild(c);
+            });
+            document.getElementById('ad-results').classList.remove('hidden');
+          }
+        } catch (e) {
+           document.getElementById('ad-results').innerHTML = `<p class="text-red-400 text-xs text-center w-full">Fallo IA.</p>`;
+           document.getElementById('ad-results').classList.remove('hidden');
+        } finally {
+          document.getElementById('ad-loading').classList.add('hidden');
+          genAdsBtn.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
